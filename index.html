@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#141E30,#243B55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    color:white;
+}
+
+.container{
+    width:800px;
+    max-width:95%;
+    text-align:center;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 40px rgba(0,0,0,.5);
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#ddd;
+    margin-bottom:30px;
+}
+
+.choices{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.choice{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:none;
+    cursor:pointer;
+    font-size:60px;
+    transition:.3s;
+}
+
+.choice:hover{
+    transform:scale(1.15) rotate(10deg);
+}
+
+.game{
+    margin-top:40px;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:220px;
+}
+
+.hand{
+    font-size:100px;
+    margin:20px 0;
+    transition:.5s;
+}
+
+.animate{
+    animation:shake .6s;
+}
+
+@keyframes shake{
+
+0%{transform:rotate(0deg);}
+20%{transform:rotate(20deg);}
+40%{transform:rotate(-20deg);}
+60%{transform:rotate(20deg);}
+80%{transform:rotate(-20deg);}
+100%{transform:rotate(0deg);}
+
+}
+
+#result{
+    margin-top:30px;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.scoreboard{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    font-size:24px;
+}
+
+.score{
+    background:white;
+    color:black;
+    padding:15px 25px;
+    border-radius:10px;
+    min-width:120px;
+}
+
+button.playAgain{
+    margin-top:35px;
+    padding:15px 35px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+    background:#00c853;
+    color:white;
+}
+
+button.playAgain:hover{
+    background:#00a844;
+}
+
+footer{
+    margin-top:30px;
+    color:#ccc;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎮 Rock Paper Scissors</h1>
+<p class="subtitle">Beat the Computer!</p>
+
+<div class="choices">
+
+<button class="choice" onclick="play(0)">✊</button>
+<button class="choice" onclick="play(1)">✋</button>
+<button class="choice" onclick="play(2)">✌️</button>
+
+</div>
+
+<div class="game">
+
+<div class="card">
+<h2>You</h2>
+<div id="userHand" class="hand">❔</div>
+</div>
+
+<div class="card">
+<h2>Computer</h2>
+<div id="computerHand" class="hand">❔</div>
+</div>
+
+</div>
+
+<div id="result">
+Choose your move!
+</div>
+
+<div class="scoreboard">
+
+<div class="score">
+Wins
+<h2 id="wins">0</h2>
+</div>
+
+<div class="score">
+Losses
+<h2 id="losses">0</h2>
+</div>
+
+<div class="score">
+Draws
+<h2 id="draws">0</h2>
+</div>
+
+</div>
+
+<button class="playAgain" onclick="resetGame()">
+🔄 Play Again
+</button>
+
+<footer>
+Made with ❤️ using HTML, CSS & JavaScript
+</footer>
+
+</div>
+
+<script>
+
+const emoji=["✊","✋","✌️"];
+
+let wins=0;
+let losses=0;
+let draws=0;
+
+function play(user){
+
+const computer=Math.floor(Math.random()*3);
+
+const userHand=document.getElementById("userHand");
+const computerHand=document.getElementById("computerHand");
+
+userHand.classList.add("animate");
+computerHand.classList.add("animate");
+
+setTimeout(()=>{
+
+userHand.classList.remove("animate");
+computerHand.classList.remove("animate");
+
+userHand.innerHTML=emoji[user];
+computerHand.innerHTML=emoji[computer];
+
+let text="";
+
+if(user===computer){
+
+text="🤝 It's a Draw!";
+draws++;
+
+}
+
+else if((user-computer+3)%3===1){
+
+text="🎉 You Win!";
+wins++;
+
+}
+
+else{
+
+text="💻 Computer Wins!";
+losses++;
+
+}
+
+document.getElementById("result").innerHTML=text;
+
+document.getElementById("wins").innerHTML=wins;
+document.getElementById("losses").innerHTML=losses;
+document.getElementById("draws").innerHTML=draws;
+
+},500);
+
+}
+
+function resetGame(){
+
+wins=0;
+losses=0;
+draws=0;
+
+document.getElementById("wins").innerHTML=0;
+document.getElementById("losses").innerHTML=0;
+document.getElementById("draws").innerHTML=0;
+
+document.getElementById("userHand").innerHTML="❔";
+document.getElementById("computerHand").innerHTML="❔";
+
+document.getElementById("result").innerHTML="Choose your move!";
+
+}
+
+</script>
+
+</body>
+</html>
